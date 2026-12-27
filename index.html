@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulator Transformasi Geometri 2D</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><h1>Simulator Transformasi Geometri 2D: Bangun Datar</h1></header>
+    <main>
+      <section>
+        <label for="bangun">Bangun datar</label>
+        <select id="bangun">
+          <option value="F">Huruf F (asimetris)</option>
+          <option value="L">Huruf L</option>
+          <option value="segitiga">Segitiga</option>
+          <option value="persegi">Persegi</option>
+          <option value="panah">Panah</option>
+        </select>
+        <label for="preset">Preset transformasi</label>
+        <select id="preset">
+          <option value="id">Identitas</option>
+          <option value="rot">Rotasi θ</option>
+          <option value="rx">Refleksi sumbu X</option>
+          <option value="ry">Refleksi sumbu Y</option>
+          <option value="yx">Refleksi garis y = x</option>
+          <option value="sc">Scaling</option>
+          <option value="sh">Shear horizontal</option>
+          <option value="sing">Kasus singular (det = 0)</option>
+          <option value="custom">Kustom</option>
+        </select>
+        <div id="sliders"></div>
+        <label>Matriks A = [a b; c d]</label>
+        <div class="m2">
+          <input id="a" aria-label="a" /><input id="b" aria-label="b" /><input
+            id="c"
+            aria-label="c"
+          /><input id="d" aria-label="d" />
+        </div>
+        <div id="galat" role="alert"></div>
+        <label
+          ><input type="checkbox" id="grid" /> Tampilkan grid hasil
+          transformasi</label
+        >
+        <label
+          ><input type="checkbox" id="basis" checked /> Tampilkan vektor
+          basis</label
+        >
+        <label
+          ><input type="checkbox" id="eig" checked /> Tampilkan vektor
+          eigen</label
+        >
+        <p><button id="reset">Reset</button></p>
+      </section>
+      <section>
+        <canvas id="kanvas"></canvas>
+        <div>
+          Abu putus-putus: bangun awal. Biru: hasil. Hitam tipis: e1, e2. Ungu
+          dan merah muda: A·e1, A·e2. Oranye dan hijau: garis eigen, v, dan A·v.
+        </div>
+        <div id="ringkas"></div>
+      </section>
+      <section class="bawah">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div id="isi" class="scroll"></div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
