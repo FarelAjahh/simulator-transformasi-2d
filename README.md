@@ -1,27 +1,51 @@
-# Simulator Transformasi Geometri 2D (Bangun Datar)
+# Simulator Transformasi Geometri 2D
 
-Aplikasi web interaktif untuk memvisualisasikan efek transformasi matriks 2×2 terhadap bangun datar asimetris dalam bidang Kartesius 2D. Proyek ini dibuat untuk memenuhi Tugas Akhir Mata Kuliah Aljabar Matriks, Program Studi Teknologi Informasi, Politeknik Caltex Riau.
+Aplikasi web interaktif untuk memvisualisasikan transformasi matriks 2×2 terhadap bangun datar pada bidang Kartesius 2D. Proyek ini dibuat untuk memenuhi Proyek Akhir mata kuliah Aljabar Matriks.
 
-## Fitur Utama (Core Engine)
+## Isi Folder
 
-- **Transformasi Linier:** Preset transformasi (Identitas, Rotasi θ, Refleksi, Scaling, Shear) dan input matriks A (2×2) kustom dengan tombol Reset.
-- **Perkalian Matriks Manual:** Implementasi fungsi perkalian `P' = A × P` (2×2 dengan 2×n) dari nol tanpa _built-in solver_.
-- **Determinan & Orientasi:** Perhitungan manual `det(A) = ad - bc` untuk faktor skala luas `|det(A)|`, deteksi orientasi terbalik (`det < 0`), dan deteksi kasus singular (`det = 0`).
-- **Nilai & Vektor Eigen:** Perhitungan persamaan karakteristik `det(A - λI) = 0`, plot garis invarian real, verifikasi numerik `A·v ≈ λ·v`, serta penanganan nilai eigen kompleks.
+Pastikan ketiga file berikut berada dalam folder yang sama:
 
-## Modul Eksplorasi & Validasi Matematis
+```text
+simulator-transformasi-2d/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-- **OBE & Rank Matriks:** Eliminasi Gauss manual hingga bentuk eselon baris (REF) untuk menentukan _rank_ matriks.
-- **SPL Inverse Mapping (`Ax = b`):** Mencari titik asal `x` dari titik tujuan `b` menggunakan matriks augmented `[A | b]` (solusi tunggal, tak hingga banyak, atau tidak ada solusi).
-- **Ruang Vektor & Basis Standar:** Visualisasi vektor basis `e1`, `e2` serta hasil transformasinya `A·e1`, `A·e2` dan uji kebebasan linier.
+## Cara Menjalankan
 
-## Cara Menjalankan Aplikasi
+1. Unduh dan ekstrak folder proyek.
+2. Buka folder proyek.
+3. Klik dua kali `index.html` atau klik kanan lalu pilih browser (Chrome, Firefox, atau Edge).
+4. Aplikasi akan terbuka langsung di browser.
 
-1. Pastikan file `index.html`, `script.js`, `style.css` dan `README.md` berada dalam satu folder.
-2. Klik ganda file **`index.html`** untuk membukanya langsung di web browser (Chrome, Edge, atau Firefox).
-   - _Tidak memerlukan instalasi server lokal, Python, atau library eksternal._
-3. Pilih bangun datar pada panel kiri, lalu ubah preset atau nilai matriks `a, b, c, d` untuk mengamati hasil transformasi secara _real-time_.
+**Tidak diperlukan instalasi, server lokal, atau library tambahan.** Jangan memisahkan atau mengganti nama `style.css` dan `script.js`, karena keduanya dipanggil oleh `index.html`.
+
+## Cara Menggunakan
+
+1. Pilih bangun datar pada panel input.
+2. Pilih preset transformasi, seperti identitas, rotasi, refleksi, scaling, shear, atau kasus singular.
+3. Untuk pengujian khusus, pilih transformasi kustom dan masukkan elemen matriks A (a, b, c, d).
+4. Amati bangun awal dan hasil transformasi pada bidang Kartesius.
+5. Gunakan tab **Koordinat**, **Eigen**, **OBE & Rank**, **SPL Ax = b**, dan **Ruang Vektor** untuk melihat hasil perhitungan dan analisis matematis.
+6. Tekan **Reset** untuk mengembalikan pengaturan awal.
+
+## Fitur Utama
+
+- Perkalian matriks transformasi 2×2 dengan matriks koordinat 2×n.
+- Perhitungan determinan, faktor perubahan luas, dan orientasi.
+- Perhitungan nilai serta vektor eigen.
+- Eliminasi Gauss/OBE dan perhitungan rank.
+- Analisis SPL `Ax = b` untuk solusi tunggal, tak hingga banyak solusi, atau tidak ada solusi.
+- Visualisasi basis standar dan hasil transformasinya.
+
+## Teknologi
+
+HTML5, CSS3, JavaScript murni (Vanilla JS), dan HTML Canvas. Perhitungan matriks diimplementasikan secara manual tanpa library aljabar eksternal.
 
 ## Pengembang
 
-- Farel Yuliansa (NIM. 2555301064)
+Farel Yuliansa — NIM 2555301064  
+Program Studi Teknologi Informasi, Politeknik Caltex Riau — 2026
